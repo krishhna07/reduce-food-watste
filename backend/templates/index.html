@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Food Waste Reduction - Static</title>
+    <style>
+        
+:root{
+  --accent:#16a34a; /* emerald */
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --card:#f8fafc;
+  --text:#0f172a;
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; color:var(--text); background:var(--bg); margin:0; line-height:1.5}
+.container{max-width:var(--max-width);margin:0 auto;padding:24px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 50%,#f0fff4 100%);padding:48px 0;overflow:hidden}
+.hero .container{display:flex;align-items:center;justify-content:space-between;gap:48px}
+.hero-content{flex:1;max-width:600px}
+.badge{display:inline-block;background:#d1fae5;color:#065f46;padding:6px 12px;border-radius:999px;font-weight:600;margin-bottom:12px}
+.hero h1{font-size:2.25rem;margin:8px 0;line-height:1.2}
+.hero .accent{color:var(--accent);display:inline-block}
+.lead{color:var(--muted);margin:16px 0}
+.actions{margin:24px 0;display:flex;gap:12px}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.outline{background:transparent;border:2px solid #e6f6ee;color:var(--text)}
+.stats-row{display:flex;gap:32px;margin-top:24px}
+.stats-row .big{font-size:1.75rem;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.hero-image{flex:0 0 480px;text-align:right}
+.hero-image img{width:100%;height:320px;object-fit:cover;border-radius:12px;margin-right:0;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:block}
+
+@media(max-width:900px){
+  .hero .container{flex-direction:column;align-items:flex-start}
+  .hero-image{flex:0 0 100%;width:100%}
+  .hero-image img{height:220px;width:100%;margin-top:16px}
+}
+.hero-image img:hover{transform:scale(1.02);transition:transform 0.3s ease}
+.section{padding:48px 0}
+.alt{background:#f9f8f8}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card .title{font-weight:700;margin-bottom:8px}
+.card .value{font-size:1.25rem;font-weight:700}
+.card .label{color:var(--muted)}
+.tabs{margin-top:18px}
+.tab-list{display:flex;gap:8px;margin-bottom:12px}
+.tab{padding:8px 12px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.tab.active{background:#e6fdf0;border-color:#d1fae5}
+.tab-panels .tab-panel{display:none}
+.tab-panels .tab-panel.active{display:block}
+.cta{background:linear-gradient(135deg,#0f766e,#065f46);color:#fff;padding:48px 0}
+.signup{display:flex;gap:8px;margin-top:12px}
+.signup input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff}
+.footer{background:#0f172a;color:#e6eef6;padding:32px 0}
+.footer .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px}
+.brand{font-weight:800;font-size:1.25rem}
+.bottom{margin-top:18px;color:#94a3b8}
+@media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(1,1fr)}.hero .lead{max-width:100%}}
+
+/* Chat / community styles */
+.chat-bubble{padding:8px 12px;border-radius:10px;margin-bottom:6px;max-width:80%;box-shadow:0 1px 4px rgba(2,6,23,0.06)}
+.chat-bubble.me{background:linear-gradient(180deg,#dcfce7,#bbf7d0);margin-left:auto}
+.chat-bubble.other{background:#ffffff}
+.toast{background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;margin-top:6px;opacity:1;transition:opacity .3s}
+.toast.hide{opacity:0}
+/* Animations */
+.anim-root{opacity:0;transform:translateY(8px);transition:opacity .45s ease, transform .45s ease}
+.anim-root.in-view{opacity:1;transform:translateY(0)}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pop { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }
+@keyframes pulseSoft { 0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)} }
+
+.fade-up{animation:fadeUp .6s ease both}
+.pop-in{animation:pop .35s cubic-bezier(.2,.9,.3,1) both}
+.btn{transition:transform .18s ease, box-shadow .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(16,185,129,0.12)}
+.card{transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+.hero-image img{transition:transform .6s ease}
+.hero-image img:hover{transform:scale(1.03)}
+
+/* Stats counter */
+.stat-value{display:inline-block;transform:translateY(6px);opacity:0;transition:transform .6s ease,opacity .6s ease}
+.stat-value.in-view{transform:translateY(0);opacity:1}
+
+/* chat */
+.chat-bubble{transition:transform .15s ease,opacity .15s ease}
+.chat-bubble.pop{animation:pop .25s ease both}
+
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="badge">🌿 Join the Movement</div>
+          <h1>Reduce Food Waste,<br/><span class="accent">Feed the Future</span></h1>
+          <p class="lead">One-third of all food produced globally is wasted. Together, we can change this through better storage, smart sharing, and responsible consumption.</p>
+          <div class="actions">
+            <a class="btn primary" href="#solutions">Get Started</a>
+            <a class="btn outline" href="#guide">Learn More</a>
+          </div>
+          <div class="stats-row">
+            <div><div class="big">1.3B</div><div class="muted">Tons wasted yearly</div></div>
+            <div><div class="big">828M</div><div class="muted">People hungry</div></div>
+            <div><div class="big">8-10%</div><div class="muted">Global emissions</div></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Colorful assortment of fresh fruits and vegetables">
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="impact" class="section">
+        <div class="container">
+          <h2>The Impact of Food Waste</h2>
+          <p class="muted">Understanding the scale of the problem is the first step toward creating meaningful change in our food systems.</p>
+          <div class="grid-4">
+            <div class="card">
+              <div class="icon">📉</div>
+              <div class="value">$940B</div>
+              <div class="label">Economic Loss Annually</div>
+            </div>
+            <div class="card">
+              <div class="icon">💧</div>
+              <div class="value">250km³</div>
+              <div class="label">Water Wasted</div>
+            </div>
+            <div class="card">
+              <div class="icon">🏭</div>
+              <div class="value">3.3Gt</div>
+              <div class="label">CO₂ Emissions</div>
+            </div>
+            <div class="card">
+              <div class="icon">👥</div>
+              <div class="value">30-40%</div>
+              <div class="label">Food Supply Wasted</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solutions" class="section alt">
+        <div class="container">
+          <h2>Solutions That Make a Difference</h2>
+          <p class="muted">Multiple approaches to tackle food waste from production to consumption, empowering everyone to be part of the solution.</p>
+          <div class="grid-3">
+            <div class="card">
+              <div class="title">Smart Storage Tips</div>
+              <p>Learn how to properly store different types of food to maximize freshness and shelf life.</p>
+            </div>
+            <div class="card">
+              <div class="title">Expiry Tracker</div>
+              <p>Track expiration dates and get timely reminders before it's too late.</p>
+            </div>
+            <div class="card">
+              <div class="title">Food Sharing Network</div>
+              <p>Connect with your community to share surplus food before it goes to waste.</p>
+            </div>
+            <div class="card">
+              <div class="title">Reduced Price Marketplace</div>
+              <p>Buy perfectly good food at reduced prices when it's nearing expiration dates.</p>
+            </div>
+            <div class="card">
+              <div class="title">Educational Resources</div>
+              <p>Access guides, videos, and courses on reducing food waste in your daily life.</p>
+            </div>
+            <div class="card">
+              <div class="title">Composting Guide</div>
+              <p>Turn unavoidable food scraps into nutrient-rich compost for your garden or community.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" class="section">
+        <div class="container">
+          <h2>Interactive Food Storage Guide</h2>
+          <p class="muted">Proper storage can extend the life of your food by days or even weeks.</p>
+
+          <div id="storage-guide-search" style="margin-bottom:18px;max-width:400px">
+            <input id="storage-search" type="search" placeholder="Search foods..." style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #e6e6e6;font-size:1rem" />
+          </div>
+          <div id="storage-guide-cards" class="grid-2">
+            <div class="card" data-name="Apples" data-desc="Temp: 32-40°F · Duration: 1-2 months · Keep away from other produce.">
+              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80" alt="Fresh red apples" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Apples</h3>
+              <p>Temp: 32-40°F · Duration: 1-2 months · Keep away from other produce.</p>
+            </div>
+            <div class="card" data-name="Bananas" data-desc="Temp: Room temp · Duration: 5-7 days · Separate from bunch to slow ripening.">
+              <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80" alt="Fresh bananas" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Bananas</h3>
+              <p>Temp: Room temp · Duration: 5-7 days · Separate from bunch to slow ripening.</p>
+            </div>
+            <div class="card" data-name="Leafy Greens" data-desc="Store in perforated bag · 3-7 days">
+              <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80" alt="Fresh leafy greens" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Leafy Greens</h3>
+              <p>Store in perforated bag · 3-7 days</p>
+            </div>
+            <div class="card" data-name="Tomatoes" data-desc="Room temp · 3-5 days · Refrigerate only when fully ripe">
+              <img src="https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=400&q=80" alt="Fresh tomatoes" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Tomatoes</h3>
+              <p>Room temp · 3-5 days · Refrigerate only when fully ripe</p>
+            </div>
+            <div class="card" data-name="Milk" data-desc="32-40°F · 5-7 days">
+              <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" alt="Fresh milk" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Milk</h3>
+              <p>32-40°F · 5-7 days</p>
+            </div>
+            <div class="card" data-name="Cheese (Hard)" data-desc="35-40°F · 3-4 weeks">
+              <img src="https://images.unsplash.com/photo-1552767059-ce182ead6c1b?auto=format&fit=crop&w=400&q=80" alt="Hard cheese" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Cheese (Hard)</h3>
+              <p>35-40°F · 3-4 weeks</p>
+            </div>
+            <div class="card" data-name="Fresh Meat" data-desc="28-32°F · 1-2 days · Use quickly or freeze">
+              <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=400&q=80" alt="Fresh meat" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Fresh Meat</h3>
+              <p>28-32°F · 1-2 days · Use quickly or freeze</p>
+            </div>
+            <div class="card" data-name="Eggs" data-desc="33-40°F · 3-5 weeks · Keep in original carton">
+              <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=80" alt="Fresh eggs" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+              <h3>Eggs</h3>
+              <p>33-40°F · 3-5 weeks · Keep in original carton</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="community" class="section alt">
+        <div class="container">
+          <h2>Our Community Impact</h2>
+          <p class="muted">Together, we're building a movement that reduces waste, fights hunger, and protects our planet.</p>
+          <div class="grid-2">
+            <div>
+              <div class="metric card"><div class="value">2.4M</div><div class="label">Meals Rescued</div></div>
+              <div class="metric card"><div class="value">156K</div><div class="label">Active Members</div></div>
+            </div>
+            <div>
+            
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Chat: create room by two emails and chat -->
+      <section id="community-chat" class="section">
+        <div class="container">
+          <h2>Community Chat (Pair)</h2>
+          <p class="muted">Create a private chat between two community members by email.</p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+            <input id="email-a" type="email" placeholder="Email member A" style="padding:8px;border-radius:8px;border:1px solid #e6e6e6;min-width:220px">
+            <input id="email-b" type="email" placeholder="Email member B" style="padding:8px;border-radius:8px;border:1px solid #e6e6e6;min-width:220px">
+            <button id="create-room" class="btn primary">Create / Open Room</button>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+            <input id="list-for-email" type="email" placeholder="List rooms for email" style="padding:8px;border-radius:8px;border:1px solid #e6e6e6;min-width:240px">
+            <button id="list-rooms" class="btn">List Rooms</button>
+          </div>
+
+          <div id="rooms-list" style="margin-bottom:12px"></div>
+
+          <div id="chat-panel" style="display:none;border-radius:8px;padding:12px;border:1px solid #e6e6e6;max-width:900px">
+            <div id="chat-info" style="margin-bottom:8px"></div>
+            <div id="chat-messages" style="height:240px;overflow:auto;padding:8px;background:#fff;border-radius:8px;border:1px solid #f1f1f1"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="chat-from" type="email" placeholder="Your email (must be member)" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6e6e6">
+              <input id="chat-text" type="text" placeholder="Message" style="flex:2;padding:8px;border-radius:8px;border:1px solid #e6e6e6">
+              <button id="send-msg" class="btn primary">Send</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="cta" class="cta">
+        <div class="container">
+          <h2>Start Making a Difference Today</h2>
+          <p>Join thousands of people who are reducing food waste and building a more sustainable future.</p>
+          <form id="signup" class="signup">
+            <input type="email" placeholder="Enter your email address" id="email" />
+            <button class="btn primary" type="submit">Sign Up</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="api-items" class="section">
+        <div class="container">
+          <h2>Sample Items</h2>
+          <div class="controls" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+            <input id="search" type="search" placeholder="Search items or category..." style="flex:1;min-width:200px;padding:8px;border-radius:8px;border:1px solid #e6e6e6">
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="show-inventory" class="btn outline">My Inventory</button>
+            </div>
+          </div>
+
+          <div id="items-list" class="grid-3"></div>
+
+          <!-- Inventory panel (hidden by default) -->
+          <div id="inventory-panel" style="display:none;margin-top:18px">
+            <h3>My Inventory</h3>
+            <div id="inventory-list" class="grid-3"></div>
+            <div style="margin-top:12px"><button id="close-inventory" class="btn outline">Close</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand">FoodSaver</div>
+            <p class="muted">Building a sustainable future by reducing food waste and connecting communities.</p>
+          </div>
+          <div>
+            <h4>Solutions</h4>
+            <ul class="muted"><li>Smart Storage</li><li>Expiry Tracker</li><li>Food Sharing</li></ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul class="muted"><li>About</li><li>Team</li><li>Careers</li></ul>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <ul class="muted"><li>Blog</li><li>Help Center</li><li>API</li></ul>
+          </div>
+        </div>
+        <div class="bottom">© 2025 FoodSaver. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <!-- Modal for item details -->
+    <div id="item-modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <button id="modal-close" class="btn" style="float:right">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toasts" aria-live="polite" style="position:fixed;right:18px;bottom:18px;z-index:2000"></div>
+  </body>
+</html>

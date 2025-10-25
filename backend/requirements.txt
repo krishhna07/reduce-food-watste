@@ -1,0 +1,5 @@
+Flask==2.3.3
+# Allow pip to select a compatible flask-cors version
+flask-cors
+# gunicorn is optional for production
+gunicorn==20.1.0
